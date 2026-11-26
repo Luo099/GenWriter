@@ -3,17 +3,18 @@ package com.example.genwriter.rag.chunking;
 import com.example.genwriter.exception.BizException;
 import org.springframework.stereotype.Component;
 
-import java.util.HashMap;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @Component
 public class DocumentChunkStrategyFactory {
 
-    private final Map<String, DocumentChunkStrategy> strategies = new HashMap<>();
+    private final Map<String, DocumentChunkStrategy> strategies = new LinkedHashMap<>();
 
     public DocumentChunkStrategyFactory() {
-        registerStrategy(new FixedSizeChunkStrategy());
         registerStrategy(new RecursiveChunkStrategy());
+        registerStrategy(new FixedSizeChunkStrategy());
         registerStrategy(new StructuralChunkStrategy());
     }
 
@@ -31,7 +32,7 @@ public class DocumentChunkStrategyFactory {
     }
 
     public Map<String, DocumentChunkStrategy> getAllStrategies() {
-        return Map.copyOf(strategies);
+        return Collections.unmodifiableMap(strategies);
     }
 
     public boolean hasStrategy(String strategyName) {

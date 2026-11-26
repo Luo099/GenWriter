@@ -2,8 +2,6 @@ package com.example.genwriter.service.impl;
 
 import com.example.genwriter.exception.BizException;
 import com.example.genwriter.model.dto.DocumentChunk;
-import com.example.genwriter.exception.BizException;
-import com.example.genwriter.model.dto.DocumentChunk;
 import com.example.genwriter.rag.chunking.ChunkingConfig;
 import com.example.genwriter.rag.chunking.DocumentChunkStrategy;
 import com.example.genwriter.rag.chunking.DocumentChunkStrategyFactory;
@@ -70,6 +68,6 @@ public class DocumentChunkingServiceImpl implements DocumentChunkingService {
 
     @Override
     public List<String> getAvailableStrategies() {
-        return List.of("fixed_size", "recursive", "semantic");
+        return List.copyOf(strategyFactory.getAllStrategies().keySet());
     }
 }

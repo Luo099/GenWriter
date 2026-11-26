@@ -10,8 +10,8 @@ import { Upload, Trash2 } from 'lucide-react';
 
 const STRATEGY_MAP = {
   recursive: '递归分块',
-  fixed: '固定长度',
-  semantic: '语义分块',
+  fixed_size: '固定长度',
+  structural: '结构分块',
 };
 
 const KnowledgeBaseDetail = ({ kbId, onBack }) => {

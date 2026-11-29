@@ -34,9 +34,10 @@ public class EmbeddingConfig {
     private int defaultSearchLimit = 5;
 
     /**
-     * 相似度阈值 (0.0 - 1.0)，低于此值的结果被过滤
+     * 相似度阈值 (0.0 - 1.0)，低于此值的结果被过滤。
+     * qwen3.7-text-embedding-flash 的实际分块相似度集中在 0.35–0.69，0.7 会过滤掉全部结果。
      */
-    private double similarityThreshold = 0.7;
+    private double similarityThreshold = 0.5;
 
     /**
      * 是否使用数据库级向量搜索 (pgvector)

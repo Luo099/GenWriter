@@ -32,7 +32,7 @@ public class RAGPipelineServiceImpl implements RAGPipelineService {
     @Value("${app.knowledge.default-search-limit:5}")
     private int defaultSearchLimit;
 
-    @Value("${app.knowledge.similarity-threshold:0.7}")
+    @Value("${app.knowledge.similarity-threshold:0.5}")
     private double similarityThreshold;
 
     @Override

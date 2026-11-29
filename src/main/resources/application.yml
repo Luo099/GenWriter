@@ -119,7 +119,9 @@ app:
     default-ghostwrite-apply-mode: DIRECT_SNAPSHOT
   knowledge:
     default-search-limit: 5
-    similarity-threshold: 0.7
+    # 0.7 对 qwen3.7-text-embedding-flash 过严：实测库内分块两两余弦相似度仅 0.35–0.69，
+    # 检索会稳定返回 0 条并被误判为“知识库没有内容”。0.5 可在不引入明显噪声的前提下恢复召回。
+    similarity-threshold: 0.5
     max-chunk-size: 1000
     chunk-overlap: 100
   upload:
@@ -207,7 +209,8 @@ genwriter:
     dimension: 1024
     batch-size: 100
     default-search-limit: 5
-    similarity-threshold: 0.7
+    # 与 app.knowledge.similarity-threshold 保持一致，避免直接调用片段检索接口时回落到旧阈值
+    similarity-threshold: 0.5
     use-db-vector-search: true
   memory:
     key-prefix: "genwriter:chat:memory:"

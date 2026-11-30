@@ -7,47 +7,78 @@
 }
 
 :root {
-  /* ===== 背景三级分层（温暖纸感） ===== */
-  --bg-app: #f4f3f1;            /* 侧栏等最底层，暖灰下沉 */
-  --bg-panel: #ffffff;          /* 主内容面板 */
-  --bg-panel-sunken: #faf9f7;   /* 工作台等次级面板，微沉 */
-  --bg-hover: #ebe9e6;
+  /* ===== 背景三级分层（默认暖纸，运行时由 theme.js 随主题氛围联动） ===== */
+  --bg-app: #eee9e2;            /* 侧栏等最底层，氛围微沉 */
+  --bg-panel: #fdfcfa;          /* 主内容面板 */
+  --bg-panel-sunken: #f5f1ec;   /* 工作台等次级面板 */
+  --bg-hover: #e8e2da;
   --bg-input: #ffffff;
   --bg-card: #ffffff;
-  --bg-user-message: #f0efed;
+  --bg-user-message: #efeae4;
   --bg-assistant-message: #ffffff;
-  --accent-soft: #f7ede2;       /* accent 极浅底，用于 hover / 选中 */
+  --accent-soft: #f5ebe1;       /* accent 极浅底，用于 hover / 选中 */
+
+  /* ===== 侧栏与工作区氛围变量 ===== */
+  --sidebar-bg: #eee9e2;
+  --sidebar-border: #e5ded6;
+  --sidebar-active-bg: #eadcc9;
+  --sidebar-item-hover: #e6dfd6;
+  --workspace-paper: #fefdfb;
+  --workspace-side: #f5f1ec;
+  --workspace-line: #e5ded6;
+  --tab-track-bg: #eae4dc;
 
   /* ===== 文字三级 ===== */
-  --text-primary: #1a1a1a;
-  --text-secondary: #5c5a57;
-  --text-tertiary: #76726b;
-  --text-link: #8f592c;
+  --text-primary: #1a1714;
+  --text-secondary: #4f4d4b;
+  --text-tertiary: #615f5d;
+  --text-link: #714a28;
   --text-inverse: #fffdf9;
 
   /* ===== 边框两档（收敛发丝线） ===== */
-  --border-subtle: #e8e6e3;
-  --border-strong: #d9d6d1;
+  --border-subtle: #e3deda;
+  --border-strong: #d5cfca;
 
-  /* ===== Accent（仅主行动点） ===== */
+  /* ===== Accent & 主行动按钮 ===== */
+  --theme-color: #a96e3b;
   --accent-color: #a96e3b;
-  --accent-hover: #8b562b;
+  --accent-hover: #956134;
+  --accent-text: #714a28;
+  --accent-border: #a96e3b;
+  --accent-on-color: #000000;
+  --accent-on-hover: #ffffff;
+  --accent-on-soft: #6a4525;
+  --button-primary-bg: #9b6536;
+  --button-primary-hover: #85572e;
+  --button-primary-text: #ffffff;
+  --button-disabled-bg: #e1dad2;
+  --button-disabled-text: #5a5755;
 
-  /* ===== 状态色（muted 低饱和，bg/text 成对） ===== */
+  /* ===== 编辑器氛围 ===== */
+  --editor-surface: linear-gradient(180deg, #fefdfb 0%, #fcfaf8 100%);
+  --editor-glow: radial-gradient(circle at top left, rgba(203, 165, 132, 0.22), transparent 40%);
+  --editor-blockquote-bg: rgba(203, 165, 132, 0.14);
+  --editor-code-text: #7c4d25;
+
+  /* ===== 状态色（muted 低饱和，bg/text 与 text-inverse 均满足 >= 4.5:1） ===== */
   --status-running-bg: #eef4ee;
-  --status-running-text: #3f7a4a;
+  --status-running-text: #346b3e;
   --status-success-bg: #eef4ee;
-  --status-success-text: #3f7a4a;
+  --status-success-text: #346b3e;
   --status-error-bg: #f8eeee;
   --status-error-text: #b04848;
   --status-warning-bg: #f7f0e4;
-  --status-warning-text: #92600f;
-  --status-neutral-bg: #f1f0ee;
-  --status-neutral-text: #5c5a57;
+  --status-warning-text: #85550a;
+  --status-neutral-bg: var(--bg-hover);
+  --status-neutral-text: var(--text-secondary);
 
-  /* ===== 阴影（仅卡片 hover 与浮层） ===== */
-  --shadow-sm: 0 1px 2px rgba(26, 25, 23, 0.04);
-  --shadow-md: 0 4px 16px rgba(26, 25, 23, 0.08);
+  /* ===== 阴影与遮罩 ===== */
+  --shadow-sm: 0 1px 2px rgba(45, 36, 27, 0.06);
+  --shadow-md: 0 4px 16px rgba(45, 36, 27, 0.1);
+  --shadow-menu: 0 10px 30px rgba(45, 36, 27, 0.14), 0 2px 8px rgba(45, 36, 27, 0.05);
+  --shadow-dialog: 0 24px 80px rgba(45, 36, 27, 0.18), 0 4px 12px rgba(45, 36, 27, 0.08);
+  --shadow-tab: 0 1px 3px rgba(45, 36, 27, 0.14);
+  --overlay-scrim: rgba(45, 36, 27, 0.32);
 
   /* ===== 圆角两档制 + 小元素档 ===== */
   --radius-sm: 8px;             /* 小元素：hover 区、chip 内边 */
@@ -74,7 +105,7 @@
   --control-height: 32px;
   --control-height-lg: 36px;
   --radius-control: 6px;
-  --focus-ring: 0 0 0 3px rgba(169, 110, 59, .2);
+  --focus-ring: 0 0 0 3px rgba(141, 92, 50, 0.24);
   --accent-primary: var(--accent-color);
   --bg-tertiary: var(--bg-hover);
 
@@ -163,4 +194,21 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-tertiary);
+}
+
+@media (forced-colors: active) {
+  button,
+  [role='button'],
+  .select-field-trigger {
+    border: 1px solid ButtonText;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role='button']:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }

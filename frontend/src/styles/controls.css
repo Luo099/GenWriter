@@ -6,7 +6,7 @@
 
 /* Buttons: one quiet system for the workspace and management panels. */
 :is(.workspace-action, .workspace-ghost, .workspace-primary, .workspace-icon-button,
-.memory-new-btn, .memory-btn-primary, .memory-btn-secondary,
+.btn, .memory-new-btn, .memory-btn-primary, .memory-btn-secondary,
 .export-confirm-btn, .export-cancel-btn, .skill-new-btn, .skill-reload-btn,
 .skill-detail-btn, .learning-submit-btn, .settings-test-btn) {
   min-height: var(--control-height);
@@ -15,18 +15,18 @@
   font-size: var(--fs-control);
   font-weight: var(--weight-medium);
   line-height: 1.4;
-  transition: background-color .16s, border-color .16s, color .16s, box-shadow .16s;
+  transition: background-color .16s, border-color .16s, box-shadow .16s;
 }
 
-:is(.workspace-primary, .memory-new-btn, .memory-btn-primary,
-.export-confirm-btn, .skill-new-btn, .learning-submit-btn) {
+:is(.workspace-primary, .workspace-dialog-actions .workspace-primary, .btn-primary,
+.memory-new-btn, .memory-btn-primary, .export-confirm-btn, .skill-new-btn, .learning-submit-btn) {
   border: 1px solid var(--button-primary-bg);
   background: var(--button-primary-bg);
   color: var(--button-primary-text);
 }
 
-:is(.workspace-primary, .memory-new-btn, .memory-btn-primary,
-.export-confirm-btn, .skill-new-btn, .learning-submit-btn):hover:not(:disabled) {
+:is(.workspace-primary, .workspace-dialog-actions .workspace-primary, .btn-primary,
+.memory-new-btn, .memory-btn-primary, .export-confirm-btn, .skill-new-btn, .learning-submit-btn):hover:not(:disabled) {
   border-color: var(--button-primary-hover);
   background: var(--button-primary-hover);
   color: var(--button-primary-text);
@@ -69,10 +69,32 @@
   padding: 0 11px;
 }
 
-:is(.workspace-primary, .memory-new-btn, .memory-btn-primary,
-.export-confirm-btn, .skill-new-btn, .learning-submit-btn):disabled,
 button:disabled {
-  opacity: .45;
+  opacity: 1;
+  color: var(--button-disabled-text);
+}
+
+:is(.workspace-action, .btn-secondary, .memory-btn-secondary, .export-cancel-btn,
+.skill-reload-btn, .skill-detail-btn, .settings-test-btn):disabled {
+  border-color: var(--border-subtle);
+  background: var(--bg-panel-sunken);
+  color: var(--button-disabled-text);
+  opacity: 1;
+}
+
+.workspace-ghost:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: var(--button-disabled-text);
+  opacity: 1;
+}
+
+:is(.workspace-primary, .workspace-dialog-actions .workspace-primary, .btn-primary,
+.memory-new-btn, .memory-btn-primary, .export-confirm-btn, .skill-new-btn, .learning-submit-btn):disabled {
+  border-color: var(--button-disabled-bg);
+  background: var(--button-disabled-bg);
+  color: var(--button-disabled-text);
+  opacity: 1;
 }
 
 .memory-new-btn,
@@ -137,8 +159,8 @@ summary:focus-visible {
   width: var(--sidebar-current-width);
   height: 100%;
   min-height: 0;
-  border-right: 1px solid #e3ddd2;
-  background: #f0ede6;
+  border-right: 1px solid var(--sidebar-border);
+  background: var(--sidebar-bg);
 }
 
 .sidebar.is-collapsed {
@@ -214,8 +236,8 @@ summary:focus-visible {
 .sidebar-workspace-link[aria-current='page'],
 .sidebar-management summary.active,
 .sidebar-management-links button[aria-current='page'] {
-  background: #e9dfd0;
-  color: var(--accent-hover);
+  background: var(--sidebar-active-bg);
+  color: var(--accent-text);
   font-weight: var(--weight-semibold);
 }
 
@@ -263,7 +285,7 @@ summary:focus-visible {
 
 .project-item:hover,
 .project-item.active {
-  background: #eae5dc;
+  background: var(--sidebar-item-hover);
 }
 
 .project-item.active {
@@ -316,7 +338,7 @@ summary:focus-visible {
   flex-shrink: 0;
   margin-top: auto;
   padding: 10px 12px 14px;
-  border-top: 1px solid #e3ddd2;
+  border-top: 1px solid var(--sidebar-border);
 }
 
 .sidebar-management {
@@ -435,14 +457,14 @@ summary:focus-visible {
     inset: 0 auto 0 0;
     z-index: 90;
     width: min(280px, calc(100vw - 42px));
-    box-shadow: 12px 0 32px rgb(39 28 17 / 14%);
+    box-shadow: var(--shadow-dialog);
   }
 
   .sidebar-scrim {
     position: fixed;
     inset: 0;
     z-index: 89;
-    background: rgb(35 29 20 / 21%);
+    background: var(--overlay-scrim);
   }
 }
 
@@ -483,7 +505,7 @@ summary:focus-visible {
 
 .workspace-message-scroll .message-bubble.assistant .message-avatar {
   background: var(--accent-soft);
-  color: var(--accent-hover);
+  color: var(--accent-text);
 }
 
 .workspace-message-scroll .message-role {
@@ -655,7 +677,7 @@ summary:focus-visible {
   border: 1px solid var(--border-strong);
   border-radius: 9px;
   background: var(--bg-panel);
-  box-shadow: 0 10px 30px rgba(55, 45, 32, .12), 0 2px 8px rgba(55, 45, 32, .04);
+  box-shadow: var(--shadow-menu);
   animation: select-menu-in .14s ease-out;
 }
 
@@ -765,13 +787,13 @@ summary:focus-visible {
 .workspace-dialog {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
-  box-shadow: 0 20px 60px rgba(46, 37, 26, .14);
+  box-shadow: var(--shadow-dialog);
 }
 
 .memory-modal-overlay,
 .export-dialog-overlay,
 .workspace-modal-overlay {
-  background: rgba(40, 34, 27, .32);
+  background: var(--overlay-scrim);
 }
 
 .memory-page-btn,
@@ -861,7 +883,7 @@ summary:focus-visible {
 .editor-overflow-menu button[aria-pressed='true'],
 .work-format-toggle[aria-expanded='true'] {
   background: var(--accent-soft);
-  color: var(--accent-hover);
+  color: var(--accent-text);
 }
 
 .editor-overflow {
@@ -912,7 +934,7 @@ summary:focus-visible {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--bg-panel);
-  box-shadow: 0 5px 20px rgb(45 33 18 / 13%);
+  box-shadow: var(--shadow-menu);
 }
 
 .selection-bubble-actions {
@@ -929,7 +951,7 @@ summary:focus-visible {
   border: 0;
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--accent-hover);
+  color: var(--accent-text);
   font-size: var(--fs-control);
   cursor: pointer;
 }
@@ -975,7 +997,7 @@ summary:focus-visible {
   flex-direction: column;
   gap: 4px;
   padding: 7px;
-  border: 1px solid #dfd8cd;
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   background: var(--bg-input);
   box-shadow: var(--shadow-sm);
@@ -1080,7 +1102,7 @@ summary:focus-visible {
 
 .composer-web[aria-pressed='true'] {
   background: var(--accent-soft);
-  color: var(--accent-hover);
+  color: var(--accent-text);
 }
 
 .send-btn {
@@ -1092,11 +1114,12 @@ summary:focus-visible {
 
 .send-btn:hover:not(:disabled) {
   background: var(--button-primary-hover);
+  color: var(--button-primary-text);
 }
 
 .send-btn:disabled {
-  background: #e7e0d6;
-  color: #66584c;
+  background: var(--button-disabled-bg);
+  color: var(--button-disabled-text);
   opacity: 1;
 }
 
